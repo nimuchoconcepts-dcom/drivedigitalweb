@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Drive Digital Web | Professional Web Design & Digital Marketing Agency</title>
+  <!-- Bootstrap 5 + Icons + Google Fonts -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- AOS Animation Library -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    * { font-family: 'Inter', sans-serif; margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --navy: #0A192F;
+      --navy-light: #112240;
+      --gold: #D4AF37;
+      --gold-dark: #B8960C;
+      --gold-light: #F3E5AB;
+    }
+    body { background: #F9FAFE; color: #1E2A3E; overflow-x: hidden; }
+    .bg-navy { background-color: var(--navy) !important; }
+    .text-gold { color: var(--gold) !important; }
+    
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    @keyframes slowZoom {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.1); }
+    }
+    
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+      color: var(--navy);
+      font-weight: 700;
+      border-radius: 40px;
+      padding: 12px 36px;
+      transition: all 0.3s ease;
+      border: none;
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-gold::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: left 0.5s ease;
+    }
+    .btn-gold:hover::before { left: 100%; }
+    .btn-gold:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 25px rgba(212, 175, 55, 0.5);
+      color: var(--navy);
+    }
+    .btn-outline-gold {
+      border: 2px solid var(--gold);
+      color: var(--gold);
+      border-radius: 40px;
+      padding: 10px 28px;
+      font-weight: 600;
+      background: transparent;
+      transition: 0.3s;
+    }
+    .btn-outline-gold:hover {
+      background: var(--gold);
+      color: var(--navy);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
+    }
+    
+    .navbar { 
+      background-color: rgba(10, 25, 47, 0.95) !important; 
+      backdrop-filter: blur(10px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15); 
+      padding: 12px 0;
+      transition: all 0.3s ease;
+    }
+    .navbar.scrolled { padding: 8px 0; background-color: var(--navy) !important; }
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.8rem;
+      letter-spacing: -0.5px;
+      color: white !important;
+      text-decoration: none;
+    }
+    .navbar-logo-img { height: 45px; width: auto; display: block; }
+    .logo-fallback {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+      width: 45px; height: 45px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 22px; color: var(--navy);
+    }
+    .brand-text { color: white; }
+    .brand-text span { color: var(--gold); }
+    .nav-link { color: white !important; font-weight: 600; margin: 0 6px; transition: 0.2s; position: relative; }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--gold);
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+    .nav-link:hover, .nav-link.active { color: var(--gold) !important; }
+    
+    .hero-landing {
+      background: linear-gradient(135deg, var(--navy) 0%, #0B2B42 100%);
+      padding: 100px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-landing::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1200" opacity="0.05"><path fill="%23D4AF37" d="M0,0 L2000,0 L2000,200 L0,400 Z"/><circle cx="300" cy="500" r="80" fill="%23D4AF37"/><circle cx="1600" cy="300" r="120" fill="%23D4AF37"/></svg>');
+      background-repeat: no-repeat;
+      background-size: cover;
+      animation: slowZoom 20s ease-in-out infinite alternate;
+    }
+    .hero-landing .container { position: relative; z-index: 2; }
+    .hero-banner-image {
+      max-width: 100%;
+      width: 100%;
+      height: auto;
+      border-radius: 24px;
+      box-shadow: 0 25px 40px -12px rgba(0,0,0,0.3);
+      border: 3px solid var(--gold);
+      transition: transform 0.3s ease;
+      object-fit: cover;
+    }
+    .hero-banner-image:hover { transform: scale(1.02); }
+    .hero-badge {
+      background: rgba(212, 175, 55, 0.2);
+      backdrop-filter: blur(4px);
+      display: inline-block;
+      padding: 8px 20px;
+      border-radius: 40px;
+      font-weight: 600;
+    }
+    .welcome-title { font-size: 3.5rem; font-weight: 800; line-height: 1.2; }
+    .dual-services { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 30px; }
+    .service-pill {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(8px);
+      padding: 12px 28px;
+      border-radius: 60px;
+      font-weight: 600;
+      border-left: 3px solid var(--gold);
+      transition: all 0.3s ease;
+    }
+    .service-pill:hover { transform: translateX(5px); background: rgba(212, 175, 55, 0.2); }
+    @media (max-width: 768px) {
+      .welcome-title { font-size: 2.2rem; }
+      .navbar-logo-img { height: 35px; }
+      .brand-text { font-size: 1.3rem; }
+    }
+    
+    .service-card, .project-card, .graphic-card, .marketing-card, .partner-card, .client-card {
+      background: white;
+      border-radius: 20px;
+      transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      box-shadow: 0 12px 28px -8px rgba(0,0,0,0.08);
+      height: 100%;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .service-card:hover, .project-card:hover, .graphic-card:hover, .marketing-card:hover, .partner-card:hover, .client-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 30px 45px -12px rgba(212, 175, 55, 0.35);
+      border-color: var(--gold);
+    }
+    .service-icon {
+      background: rgba(212, 175, 55, 0.12);
+      width: 75px; height: 75px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 50%; margin: 0 auto 1rem;
+      color: var(--gold); font-size: 2.2rem;
+      transition: all 0.3s ease;
+    }
+    .service-card:hover .service-icon {
+      background: var(--gold);
+      color: var(--navy);
+      transform: scale(1.1);
+    }
+    .card-img-top-custom {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 20px 20px 0 0;
+      transition: transform 0.5s ease;
+    }
+    .project-card:hover .card-img-top-custom { transform: scale(1.05); }
+    
+    .social-icon-circle {
+      background: white;
+      width: 48px; height: 48px;
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 50%; font-size: 1.5rem;
+      color: var(--navy);
+      transition: all 0.3s ease;
+      margin: 0 6px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      text-decoration: none;
+    }
+    .social-icon-circle:hover { background: var(--gold); color: var(--navy); transform: translateY(-4px) rotate(360deg); }
+    .whatsapp-float {
+      position: fixed; bottom: 28px; right: 28px;
+      background: #25D366; width: 62px; height: 62px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.2rem; color: white;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      z-index: 1100; transition: all 0.3s ease;
+      text-decoration: none;
+      animation: pulse 2s infinite;
+    }
+    .whatsapp-float:hover { transform: scale(1.1); background: #128C7E; }
+    footer { background: var(--navy); color: #CBD5E1; }
+    .gold-badge {
+      background: rgba(212, 175, 55, 0.15);
+      color: var(--gold);
+      padding: 6px 16px;
+      border-radius: 40px;
+      font-weight: 700;
+      display: inline-block;
+    }
+    .stats-card {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .stats-card:hover { transform: translateY(-8px); border-bottom: 3px solid var(--gold); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+    .stats-card .counter { font-size: 2.5rem; font-weight: 800; color: var(--gold); }
+    .lyrics-video { position: relative; width: 100%; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 16px; }
+    .lyrics-video iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+    .scroll-top {
+      position: fixed;
+      bottom: 100px;
+      right: 28px;
+      background: var(--gold);
+      color: var(--navy);
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      z-index: 1099;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .scroll-top.show { opacity: 1; visibility: visible; }
+    .scroll-top:hover { transform: translateY(-3px); background: var(--gold-dark); }
+    
+    /* Fixed image sizing for all card images */
+    .marketing-card .card-img-top-custom,
+    .graphic-card .card-img-top-custom,
+    .project-card .card-img-top-custom {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Floating WhatsApp Button -->
+<a href="https://wa.me/256703281538?text=Hello%20Drive%20Digital%20Web!%20I%20need%20web%20design%20%26%20marketing%20help." class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+<!-- Scroll to Top Button -->
+<div class="scroll-top" id="scrollTop">
+  <i class="fas fa-arrow-up"></i>
+</div>
+
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand" href="#">
+      <img src="images/logo.png" alt="Drive Digital Web Logo" class="navbar-logo-img" onerror="this.style.display='none'; this.nextSibling.style.display='flex';">
+      <div class="logo-fallback" style="display: none;">DD</div>
+      <span class="brand-text">Drive<span>Digital</span> Web</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarMain">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#marketing">Digital Marketing</a></li>
+        <li class="nav-item"><a class="nav-link" href="#graphics">Graphics</a></li>
+        <li class="nav-item"><a class="nav-link" href="#portfolio">Portfolio</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="home" class="hero-landing text-white">
+  <div class="container py-5">
+    <div class="row align-items-center">
+      <div class="col-lg-6 mb-4 mb-lg-0" data-aos="fade-right" data-aos-duration="800">
+        <div class="hero-badge mb-3">Drive Digital Web</div>
+        <h1 class="welcome-title">We Design <span class="text-gold">Websites</span> That Inspire & <span class="text-gold">Convert</span></h1>
+        <p class="lead my-4">Drive Digital Web combines stunning web design, high-performance development, and data-driven digital marketing to accelerate your brand. Navy & Gold standard — trusted by 200+ businesses.</p>
+        <div class="dual-services">
+          <div class="service-pill"><i class="fas fa-code text-gold"></i> Web Design & Development</div>
+          <div class="service-pill"><i class="fas fa-chart-line text-gold"></i> SEO & Social Media</div>
+          <div class="service-pill"><i class="fas fa-paintbrush text-gold"></i> Graphics & Branding</div>
+        </div>
+        <div class="mt-5 d-flex gap-3 flex-wrap">
+          <a href="#portfolio" class="btn btn-gold"><i class="fas fa-desktop"></i> View Our Work</a>
+          <a href="#contact" class="btn btn-outline-gold"><i class="fas fa-envelope"></i> Contact Us</a>
+        </div>
+      </div>
+      <div class="col-lg-6 text-center" data-aos="fade-left" data-aos-duration="800">
+        <img src="images/web.jpg?auto=compress&cs=tinysrgb&w=600&h=450&fit=crop" alt="Web Design Agency Banner" class="hero-banner-image img-fluid">
+        <div class="mt-3 text-gold small">
+          <i class="fas fa-laptop-code"></i> Custom designs | <i class="fas fa-mobile-alt"></i> Responsive | <i class="fas fa-chart-line"></i> Results-driven
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container py-4">
+  <!-- Web Design Services -->
+  <section id="webdesign" class="my-5">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <span class="gold-badge">Web Design Excellence</span>
+      <h2 class="display-5 fw-bold mt-2">Beautiful, Fast & <span class="text-gold">Responsive</span> Websites</h2>
+      <p class="text-secondary w-75 mx-auto">Custom designs that engage users and drive conversions — fully optimized for all devices.</p>
+    </div>
+    <div class="row g-4" id="webServicesContainer"></div>
+  </section>
+
+  <!-- Digital Marketing Services -->
+  <section id="marketing" class="my-5">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <span class="gold-badge">Data-Driven Growth</span>
+      <h2 class="display-5 fw-bold mt-2">Digital <span class="text-gold">Marketing</span> That Delivers ROI</h2>
+      <p class="text-secondary w-75 mx-auto">From SEO to social media — we build strategies that attract, engage, and convert.</p>
+    </div>
+    <div class="row g-4" id="marketingServicesContainer"></div>
+  </section>
+
+  <!-- Graphics Design Section -->
+  <section id="graphics" class="my-5">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <span class="gold-badge">Visual Storytelling</span>
+      <h2 class="display-5 fw-bold mt-2">Graphics <span class="text-gold">Design</span> Services</h2>
+      <p class="text-secondary w-75 mx-auto">Flyers, posters, banners, logos — premium design that captures your brand essence.</p>
+    </div>
+    <div class="row g-4" id="graphicsContainer"></div>
+
+    <!-- Lyrics Videos Section -->
+    <div class="mt-5 pt-4" data-aos="fade-up">
+      <div class="text-center mb-4">
+        <span class="gold-badge">Music & Lyrics</span>
+        <h3 class="display-6 fw-bold mt-2">Featured <span class="text-gold">Lyrics Videos</span></h3>
+        <p class="text-secondary">Engaging lyric videos created for artists and brands</p>
+      </div>
+      <div class="row g-4">
+       
+        <div class="col-md-4"><div class="graphic-card h-100"><div class="lyrics-video"><iframe src="https://youtu.be/AykPy4jrbAo?si=_SI1QtzASB6uP3dy" title="Olugendo Lwomukwano" allowfullscreen></iframe></div><div class="p-3 text-center"><Fred Mutyaba - Lyric Video</h5><p class="small text-secondary">Fred Mutyaba Olugendo Lwomukwano Lyrics Video | 2.2K views</p></div></div></div>
+        <div class="col-md-4"><div class="graphic-card h-100"><div class="lyrics-video"><iframe src="https://youtu.be/4LA-I_PoEvU?si=yUNMsyq7j-WDDNjx" title="Nesiga Vian Mosha Lyrics Video" allowfullscreen></iframe></div><div class="p-3 text-center"><Nesiga Vian Mosha - Lyric Video</h5><p class="small text-secondary">Nesiga-Vian Mosha Lyrics Video | 2.2K views</p></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO / PROJECTS SECTION -->
+  <section id="portfolio" class="my-5">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <span class="gold-badge">Our Creative Work</span>
+      <h2 class="display-5 fw-bold mt-2">Recent <span class="text-gold">Design Projects</span></h2>
+      <p class="text-secondary">Logo designs, posters, flyers, banners, and web projects for our valued clients</p>
+    </div>
+    <div class="row g-4" id="projectsContainer"></div>
+  </section>
+
+  <!-- Happy Clients Section -->
+  <section class="my-5">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <span class="gold-badge">Our Happy Clients</span>
+      <h2 class="display-5 fw-bold mt-2">Trusted by <span class="text-gold">200+ Businesses</span></h2>
+      <p class="text-secondary w-75 mx-auto">We've had the privilege of working with amazing brands across Africa and beyond</p>
+    </div>
+    <div class="row g-4 justify-content-center" id="clientsContainer"></div>
+  </section>
+
+  <!-- Partners Section -->
+  <section class="my-5">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <span class="gold-badge">Our Partner Companies</span>
+      <h2 class="display-5 fw-bold mt-2">Trusted <span class="text-gold">Affiliations</span></h2>
+      <p class="text-secondary w-75 mx-auto">Proudly working with innovative digital brands under the Drive Digital Web umbrella.</p>
+    </div>
+    <div class="row g-4 justify-content-center">
+      <div class="col-md-5"><div class="partner-card h-100 text-center p-4"><div class="partner-logo d-flex align-items-center justify-content-center"><i class="fas fa-globe fa-4x text-gold"></i></div><h3 class="mt-3">Nimucho <span class="text-gold">Digital Hub</span></h3><p class="text-secondary">Full-service digital agency specializing in web development, SEO, social media management, and online branding solutions.</p></div></div>
+      <div class="col-md-5"><div class="partner-card h-100 text-center p-4"><div class="partner-logo d-flex align-items-center justify-content-center"><i class="fas fa-paintbrush fa-4x text-gold"></i></div><h3 class="mt-3">Nimucho <span class="text-gold">Graphics</span></h3><p class="text-secondary">Creative graphics design studio offering logo design, branding, flyers, posters, banners, and complete visual identity packages.</p></div></div>
+    </div>
+  </section>
+
+  <!-- Stats Row -->
+  <div class="row justify-content-center my-5 g-4">
+    <div class="col-md-3" data-aos="zoom-in" data-aos-delay="150">
+      <div class="stats-card p-4 text-center">
+        <i class="fas fa-folder-open fa-2x text-gold"></i>
+        <h3 class="mt-2 fw-bold"><span class="counter" id="projectsCounter">180</span>+</h3>
+        <p>Projects Completed</p>
+      </div>
+    </div>
+    <div class="col-md-3" data-aos="zoom-in" data-aos-delay="200">
+      <div class="stats-card p-4 text-center">
+        <i class="fas fa-smile fa-2x text-gold"></i>
+        <h3 class="mt-2 fw-bold"><span class="counter" id="clientsCounter">250</span>+</h3>
+        <p>Happy Clients</p>
+      </div>
+    </div>
+    <div class="col-md-3" data-aos="zoom-in" data-aos-delay="300">
+      <div class="stats-card p-4 text-center">
+        <i class="fas fa-chart-line fa-2x text-gold"></i>
+        <h3 class="mt-2 fw-bold"><span class="counter" id="campaignsCounter">350</span>+</h3>
+        <p>Campaigns Run</p>
+      </div>
+    </div>
+    <div class="col-md-3" data-aos="zoom-in" data-aos-delay="400">
+      <div class="stats-card p-4 text-center">
+        <i class="fab fa-whatsapp fa-2x text-gold"></i>
+        <h3 class="mt-2 fw-bold">24/7</h3>
+        <p>Priority Support</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact Section -->
+  <section id="contact" class="my-5">
+    <div class="text-center mb-4" data-aos="fade-up"><span class="gold-badge">Let's Talk</span><h2 class="display-6 fw-bold">Ready to <span class="text-gold">Elevate</span> Your Brand?</h2></div>
+    <div class="row justify-content-center">
+      <div class="col-lg-8" data-aos="fade-up" data-aos-delay="200">
+        <div class="card border-0 shadow-sm p-4 text-center">
+          <div class="d-flex justify-content-center gap-4 flex-wrap mb-4">
+            <a href="https://wa.me/256703281538" class="social-icon-circle"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://facebook.com/drivedigitalweb" class="social-icon-circle"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://instagram.com/drivedigitalweb" class="social-icon-circle"><i class="fab fa-instagram"></i></a>
+            <a href="https://linkedin.com/company/drivedigitalweb" class="social-icon-circle"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://twitter.com/drivedigitalweb" class="social-icon-circle"><i class="fab fa-twitter"></i></a>
+            <a href="https://tiktok.com/@drivedigitalweb" class="social-icon-circle"><i class="fab fa-tiktok"></i></a>
+            <a href="https://youtube.com/@drivedigitalweb" class="social-icon-circle"><i class="fab fa-youtube"></i></a>
+          </div>
+          <h5><i class="fas fa-envelope text-gold"></i> drivedigitalweb@gmail.com</h5>
+          <p><i class="fas fa-phone-alt"></i> +256 703 281 538</p>
+          <div class="d-flex gap-3 justify-content-center mt-3">
+            <a href="https://wa.me/256703281538?text=I%20need%20web%20design%20%26%20marketing" target="_blank" class="btn btn-gold"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
+            <a href="mailto:drivedigitalweb@gmail.com" class="btn btn-outline-gold"><i class="fas fa-envelope"></i> Send Email</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Footer -->
+<footer class="pt-5 pb-4 mt-4">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-5 mb-4">
+        <h4 class="text-gold">Drive<span class="text-white">Digital</span> Web</h4>
+        <p>Web design, development, digital marketing & graphics. Your navy & gold partner for digital success.</p>
+        <p class="mt-2"><strong>Our Partners:</strong> Nimucho Digital Hub | Nimucho Graphics</p>
+        <div class="d-flex gap-3 mt-3">
+          <a href="https://wa.me/256703281538" class="text-white-50 fs-4"><i class="fab fa-whatsapp"></i></a>
+          <a href="https://facebook.com/drivedigitalweb" class="text-white-50 fs-4"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://instagram.com/drivedigitalweb" class="text-white-50 fs-4"><i class="fab fa-instagram"></i></a>
+          <a href="https://linkedin.com/company/drivedigitalweb" class="text-white-50 fs-4"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://twitter.com/drivedigitalweb" class="text-white-50 fs-4"><i class="fab fa-twitter"></i></a>
+          <a href="https://tiktok.com/@drivedigitalweb" class="text-white-50 fs-4"><i class="fab fa-tiktok"></i></a>
+          <a href="https://youtube.com/@drivedigitalweb" class="text-white-50 fs-4"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-md-3 mb-4">
+        <h5 class="text-gold">Quick Links</h5>
+        <ul class="list-unstyled"><li><a href="#home" class="text-white-50 text-decoration-none">Home</a></li><li><a href="#marketing" class="text-white-50 text-decoration-none">Digital Marketing</a></li><li><a href="#graphics" class="text-white-50 text-decoration-none">Graphics</a></li><li><a href="#portfolio" class="text-white-50 text-decoration-none">Portfolio</a></li><li><a href="#contact" class="text-white-50 text-decoration-none">Contact</a></li></ul>
+      </div>
+      <div class="col-md-4 mb-4">
+        <h5 class="text-gold">Get In Touch</h5>
+        <p class="text-white-50"><i class="fas fa-envelope me-2"></i> drivedigitalweb@gmail.com</p>
+        <p class="text-white-50"><i class="fas fa-phone-alt me-2"></i> +256 703 281 538</p>
+        <div class="d-flex gap-2 mt-2">
+          <a href="https://tiktok.com/@drivedigitalweb" target="_blank" class="btn btn-outline-gold btn-sm"><i class="fab fa-tiktok"></i> TikTok</a>
+          <a href="https://youtube.com/@drivedigitalweb" target="_blank" class="btn btn-outline-gold btn-sm"><i class="fab fa-youtube"></i> YouTube</a>
+          <a href="https://wa.me/256703281538" target="_blank" class="btn btn-outline-gold btn-sm"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+        </div>
+      </div>
+    </div>
+    <hr class="bg-gold opacity-25">
+    <div class="text-center text-white-50 small">&copy; <span id="currentYear"></span> Drive Digital Web — Accelerate Your Ambition.</div>
+  </div>
+</footer>
+
+<!-- Modals -->
+<div class="modal fade" id="aboutModal" tabindex="-1"><div class="modal-dialog"><div class="modal-content"><div class="modal-header bg-navy text-white"><h5 class="modal-title text-gold">About Drive Digital Web</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body"><img src="https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=600&h=300&fit=crop" class="img-fluid rounded mb-3" alt="Our Team"><p>Drive Digital Web is a full-service agency offering web design, digital marketing, and graphics. We deliver navy & gold standard excellence since 2015.</p></div></div></div></div>
+<div class="modal fade" id="privacyModal" tabindex="-1"><div class="modal-dialog"><div class="modal-content"><div class="modal-header bg-navy text-white"><h5 class="modal-title text-gold">Privacy</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body"><p>Your data is safe. We never share personal info. End-to-end encryption on WhatsApp.</p></div></div></div></div>
+<div class="modal fade" id="termsModal" tabindex="-1"><div class="modal-dialog"><div class="modal-content"><div class="modal-header bg-navy text-white"><h5 class="modal-title text-gold">Terms</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body"><p>Standard 30% deposit, milestone delivery, gold support.</p></div></div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 800, once: true, offset: 100 });
+  document.getElementById('currentYear').innerText = new Date().getFullYear();
+  
+  function animateCounter(element, target, startFrom = 100, duration = 2000) {
+    let start = startFrom;
+    const increment = (target - startFrom) / (duration / 16);
+    const timer = setInterval(() => {
+      start += increment;
+      if (start >= target) {
+        element.innerText = target;
+        clearInterval(timer);
+      } else {
+        element.innerText = Math.floor(start);
+      }
+    }, 16);
+  }
+  
+  const observerOptions = { threshold: 0.5 };
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const counter = entry.target;
+        const target = parseInt(counter.getAttribute('data-target')) || parseInt(counter.innerText);
+        animateCounter(counter, target);
+        observer.unobserve(counter);
+      }
+    });
+  }, observerOptions);
+  
+  const webServices = [
+    { icon: "fas fa-laptop-code", name: "Custom Web Design", desc: "Unique, mobile-first designs tailored to your brand." },
+    { icon: "fas fa-cart-shopping", name: "E‑commerce Development", desc: "Secure online stores with payment gateways." },
+    { icon: "fas fa-mobile-alt", name: "Responsive Design", desc: "Flawless experience on all devices." },
+    { icon: "fab fa-wordpress", name: "CMS Integration", desc: "Easy-to-manage WordPress, Webflow, or custom CMS." },
+    { icon: "fas fa-tachometer-alt", name: "Performance Optimization", desc: "Lightning-fast load times." },
+    { icon: "fas fa-shield-alt", name: "Security & SSL", desc: "Enterprise-grade protection & daily backups." }
+  ];
+  
+  // DIGITAL MARKETING SERVICES WITH REAL WORKING PEXELS IMAGES
+  const marketingServices = [
+    { name: "SEO Optimization", desc: "Rank #1 on Google with white-hat strategies. Drive organic traffic and dominate search results.", image: "images/seo.jpg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" },
+    { name: "Social Media Management", desc: "Engaging campaigns across Instagram, Facebook, LinkedIn, and Twitter. Build your brand presence.", image: "https://images.pexels.com/photos/267350/pexels-photo-267350.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" },
+    { name: "PPC Advertising", desc: "High-ROI Google Ads and paid social campaigns. Get instant traffic and conversions.", image:"images/ppc.jpg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" },
+    { name: "Email Marketing", desc: "Automated nurture sequences & newsletters. Turn leads into loyal customers.", image: "images/gmail.jpg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" },
+    { name: "Content Marketing", desc: "Blogs, videos, infographics that build authority. Tell your brand's story.", image: "images/content.jpg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" },
+    { name: "Analytics & Reporting", desc: "Data-driven insights to optimize every marketing dollar. Measure what matters.", image: "images/analytics.jpg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" }
+  ];
+  
+  // GRAPHICS DESIGN SERVICES WITH YOUR CUSTOM IMAGE NAMES
+  const graphicsServices = [
+    { name: "Flyer Design", desc: "Promotional flyers for events & offers. Eye-catching designs that convert.", image: "images/designs1.jpg" },
+    { name: "Poster Design", desc: "Bold posters for advertising. Make a statement with impactful visuals.", image: "images/designs.jpg" },
+    { name: "Banner Design", desc: "Web & social media banners. Professional designs for all platforms.", image: "images/weekend.jpg" }
+  ];
+  
+  const happyClients = [
+    { name: "Giant Motion Pictures", industry: "Entertainment" }, { name: "Rescue Welding & Farications", industry: "Fabrications" },
+    { name: "New Heal Medical Services", industry: "Health" }, { name: "Nimucho Digital Hub", industry: "Art" },
+    { name: "Getu Visa Experts", industry: "Tourism" }, { name: "Homeklin Green Energy", industry: "Biogas production" }
+  ];
+  
+  const portfolioProjects = [
+    { title: "Poster design", description: "music audio out poster", category: "Poster Design", image: "images/enkulutenywa-mr-weekendz.jpg" }
+  ];
+  
+  function renderWebServices() {
+    const container = document.getElementById('webServicesContainer');
+    if(container) container.innerHTML = webServices.map((s, i) => `<div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="${i * 100}"><div class="service-card p-4 text-center"><div class="service-icon"><i class="${s.icon}"></i></div><h4>${s.name}</h4><p class="text-secondary">${s.desc}</p></div></div>`).join('');
+  }
+  
+  function renderMarketingServices() {
+    const container = document.getElementById('marketingServicesContainer');
+    if(container) container.innerHTML = marketingServices.map((m, i) => `
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="${i * 100}">
+        <div class="marketing-card h-100">
+          <img src="${m.image}" class="card-img-top-custom" alt="${m.name}">
+          <div class="p-4 text-center">
+            <h4>${m.name}</h4>
+            <p class="text-secondary">${m.desc}</p>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+  
+  function renderGraphicsServices() {
+    const container = document.getElementById('graphicsContainer');
+    if(container) container.innerHTML = graphicsServices.map((g, i) => `
+      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="${i * 100}">
+        <div class="graphic-card h-100">
+          <img src="${g.image}" class="card-img-top-custom" alt="${g.name}">
+          <div class="p-3 text-center">
+            <h5>${g.name}</h5>
+            <p class="small text-secondary">${g.desc}</p>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+  
+  function renderClients() {
+    const container = document.getElementById('clientsContainer');
+    if(container) container.innerHTML = happyClients.map((c, i) => `<div class="col-md-4 col-lg-2" data-aos="fade-up" data-aos-delay="${i * 50}"><div class="client-card text-center p-3"><i class="fas fa-building fa-3x text-gold"></i><h6 class="mt-2 mb-0">${c.name}</h6><small class="text-secondary">${c.industry}</small></div></div>`).join('');
+  }
+  
+  function renderPortfolio() {
+    const container = document.getElementById('projectsContainer');
+    if(container) container.innerHTML = portfolioProjects.map((p, i) => `
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="${i * 100}">
+        <div class="project-card h-100">
+          <img src="${p.image}" class="card-img-top-custom" alt="${p.title}">
+          <div class="p-4">
+            <span class="badge bg-navy mb-2">${p.category}</span>
+            <h4>${p.title}</h4>
+            <p class="text-secondary">${p.description}</p>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+  
+  renderWebServices(); 
+  renderMarketingServices(); 
+  renderGraphicsServices(); 
+  renderClients(); 
+  renderPortfolio();
+  
+  // Set up counters
+  const projectsCounter = document.getElementById('projectsCounter');
+  const clientsCounter = document.getElementById('clientsCounter');
+  const campaignsCounter = document.getElementById('campaignsCounter');
+  
+  if (projectsCounter) { projectsCounter.setAttribute('data-target', '156'); observer.observe(projectsCounter); }
+  if (clientsCounter) { clientsCounter.setAttribute('data-target', '128'); observer.observe(clientsCounter); }
+  if (campaignsCounter) { campaignsCounter.setAttribute('data-target', '342'); observer.observe(campaignsCounter); }
+  
+  const logoImg = document.querySelector('.navbar-logo-img'); 
+  const fallbackDiv = document.querySelector('.logo-fallback');
+  if (logoImg && fallbackDiv) logoImg.onerror = function() { this.style.display = 'none'; if (fallbackDiv) fallbackDiv.style.display = 'flex'; };
+  
+  window.addEventListener('scroll', () => { const navbar = document.getElementById('mainNav'); if (window.scrollY > 50) navbar.classList.add('scrolled'); else navbar.classList.remove('scrolled'); });
+  const scrollBtn = document.getElementById('scrollTop');
+  window.addEventListener('scroll', () => { if (window.scrollY > 300) scrollBtn.classList.add('show'); else scrollBtn.classList.remove('show'); });
+  scrollBtn.addEventListener('click', () => { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  const sections = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', () => { let current = ''; sections.forEach(s => { if(scrollY >= s.offsetTop - 120) current = s.getAttribute('id'); }); document.querySelectorAll('.navbar-nav .nav-link').forEach(l => { l.classList.remove('active'); if(l.getAttribute('href') === `#${current}`) l.classList.add('active'); }); });
+</script>
+</body>
+</html>
