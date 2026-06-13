@@ -344,7 +344,7 @@
         </div>
       </div>
       <div class="col-lg-6 text-center" data-aos="fade-left" data-aos-duration="800">
-        <img src="images/web.jpg?auto=compress&cs=tinysrgb&w=600&h=450&fit=crop" alt="Web Design Agency Banner" class="hero-banner-image img-fluid">
+        <img src="images/web.jpg" alt="Web Design Agency Banner" class="hero-banner-image img-fluid">
         <div class="mt-3 text-gold small">
           <i class="fas fa-laptop-code"></i> Custom designs | <i class="fas fa-mobile-alt"></i> Responsive | <i class="fas fa-chart-line"></i> Results-driven
         </div>
@@ -391,9 +391,8 @@
         <p class="text-secondary">Engaging lyric videos created for artists and brands</p>
       </div>
       <div class="row g-4">
-       
-        <div class="col-md-4"><div class="graphic-card h-100"><div class="lyrics-video"><iframe src="https://youtu.be/AykPy4jrbAo?si=_SI1QtzASB6uP3dy" title="Olugendo Lwomukwano" allowfullscreen></iframe></div><div class="p-3 text-center"><Fred Mutyaba - Lyric Video</h5><p class="small text-secondary">Fred Mutyaba Olugendo Lwomukwano Lyrics Video | 2.2K views</p></div></div></div>
-        <div class="col-md-4"><div class="graphic-card h-100"><div class="lyrics-video"><iframe src="https://youtu.be/4LA-I_PoEvU?si=yUNMsyq7j-WDDNjx" title="Nesiga Vian Mosha Lyrics Video" allowfullscreen></iframe></div><div class="p-3 text-center"><Nesiga Vian Mosha - Lyric Video</h5><p class="small text-secondary">Nesiga-Vian Mosha Lyrics Video | 2.2K views</p></div></div></div>
+        <div class="col-md-6"><div class="graphic-card h-100"><div class="lyrics-video"><iframe src="https://www.youtube.com/embed/AykPy4jrbAo" title="Olugendo Lwomukwano" allowfullscreen></iframe></div><div class="p-3 text-center"><h5>Fred Mutyaba - Lyric Video</h5><p class="small text-secondary">Fred Mutyaba Olugendo Lwomukwano Lyrics Video | 2.2K views</p></div></div></div>
+        <div class="col-md-6"><div class="graphic-card h-100"><div class="lyrics-video"><iframe src="https://www.youtube.com/embed/4LA-I_PoEvU" title="Nesiga Vian Mosha Lyrics Video" allowfullscreen></iframe></div><div class="p-3 text-center"><h5>Nesiga Vian Mosha - Lyric Video</h5><p class="small text-secondary">Nesiga-Vian Mosha Lyrics Video | 2.2K views</p></div></div></div>
       </div>
     </div>
   </section>
@@ -574,17 +573,17 @@
     { icon: "fas fa-shield-alt", name: "Security & SSL", desc: "Enterprise-grade protection & daily backups." }
   ];
   
-  // DIGITAL MARKETING SERVICES WITH REAL WORKING PEXELS IMAGES
+  // DIGITAL MARKETING SERVICES WITH YOUR LOCAL IMAGES
   const marketingServices = [
-    { name: "SEO Optimization", desc: "Rank #1 on Google with white-hat strategies. Drive organic traffic and dominate search results.", image: "images/seo.jpg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" },
+    { name: "SEO Optimization", desc: "Rank #1 on Google with white-hat strategies. Drive organic traffic and dominate search results.", image: "images/seo.jpg" },
     { name: "Social Media Management", desc: "Engaging campaigns across Instagram, Facebook, LinkedIn, and Twitter. Build your brand presence.", image: "https://images.pexels.com/photos/267350/pexels-photo-267350.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" },
-    { name: "PPC Advertising", desc: "High-ROI Google Ads and paid social campaigns. Get instant traffic and conversions.", image:"images/ppc.jpg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" },
-    { name: "Email Marketing", desc: "Automated nurture sequences & newsletters. Turn leads into loyal customers.", image: "images/gmail.jpg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" },
-    { name: "Content Marketing", desc: "Blogs, videos, infographics that build authority. Tell your brand's story.", image: "images/content.jpg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" },
-    { name: "Analytics & Reporting", desc: "Data-driven insights to optimize every marketing dollar. Measure what matters.", image: "images/analytics.jpg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" }
+    { name: "PPC Advertising", desc: "High-ROI Google Ads and paid social campaigns. Get instant traffic and conversions.", image: "images/ppc.jpg" },
+    { name: "Email Marketing", desc: "Automated nurture sequences & newsletters. Turn leads into loyal customers.", image: "images/gmail.jpg" },
+    { name: "Content Marketing", desc: "Blogs, videos, infographics that build authority. Tell your brand's story.", image: "images/content.jpg" },
+    { name: "Analytics & Reporting", desc: "Data-driven insights to optimize every marketing dollar. Measure what matters.", image: "images/analytics.jpg" }
   ];
   
-  // GRAPHICS DESIGN SERVICES WITH YOUR CUSTOM IMAGE NAMES
+  // GRAPHICS DESIGN SERVICES WITH YOUR LOCAL IMAGES
   const graphicsServices = [
     { name: "Flyer Design", desc: "Promotional flyers for events & offers. Eye-catching designs that convert.", image: "images/designs1.jpg" },
     { name: "Poster Design", desc: "Bold posters for advertising. Make a statement with impactful visuals.", image: "images/designs.jpg" },
@@ -598,7 +597,7 @@
   ];
   
   const portfolioProjects = [
-    { title: "Poster design", description: "music audio out poster", category: "Poster Design", image: "images/enkulutenywa-mr-weekendz.jpg" }
+    { title: "Poster Design", description: "Music audio out poster", category: "Poster Design", image: "images/weekend.jpg" }
   ];
   
   function renderWebServices() {
@@ -624,7 +623,7 @@
   function renderGraphicsServices() {
     const container = document.getElementById('graphicsContainer');
     if(container) container.innerHTML = graphicsServices.map((g, i) => `
-      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="${i * 100}">
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="${i * 100}">
         <div class="graphic-card h-100">
           <img src="${g.image}" class="card-img-top-custom" alt="${g.name}">
           <div class="p-3 text-center">
@@ -668,9 +667,9 @@
   const clientsCounter = document.getElementById('clientsCounter');
   const campaignsCounter = document.getElementById('campaignsCounter');
   
-  if (projectsCounter) { projectsCounter.setAttribute('data-target', '156'); observer.observe(projectsCounter); }
-  if (clientsCounter) { clientsCounter.setAttribute('data-target', '128'); observer.observe(clientsCounter); }
-  if (campaignsCounter) { campaignsCounter.setAttribute('data-target', '342'); observer.observe(campaignsCounter); }
+  if (projectsCounter) { projectsCounter.setAttribute('data-target', '180'); observer.observe(projectsCounter); }
+  if (clientsCounter) { clientsCounter.setAttribute('data-target', '250'); observer.observe(clientsCounter); }
+  if (campaignsCounter) { campaignsCounter.setAttribute('data-target', '350'); observer.observe(campaignsCounter); }
   
   const logoImg = document.querySelector('.navbar-logo-img'); 
   const fallbackDiv = document.querySelector('.logo-fallback');
